@@ -126,7 +126,7 @@ self.addEventListener('fetch', (event) => {
           caches.open(CACHE_NAME).then((cache) => cache.put(req, clone).catch(() => {}));
         }
         return response;
-      }).catch(() => caches.match(req).then((cached) => cached || (req.mode === 'navigate' ? caches.match('./index.html') : undefined)))
+      }).catch(() => caches.match(req, { ignoreSearch: true }).then((cached) => cached || (req.mode === 'navigate' ? caches.match('./index.html') : undefined))) // sin red: app.js?v=… también vale su copia sin versión
     );
   } else {
     // Recursos externos (fuentes): CACHE-FIRST (estáticos, más rápido).
