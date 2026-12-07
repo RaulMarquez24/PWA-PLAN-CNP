@@ -511,7 +511,8 @@ const VProgress = (() => {
     const uid = app.activeUser.id;
     const hoy = DB.todayISO(), now = new Date();
     const y = now.getFullYear(), m = now.getMonth(), dia = now.getDate();
-    const vivo = () => host.isConnected;
+    // sigue en pantalla y con sus tarjetas (si no había nada, el «Aquí verás cómo vas» las sustituye y ya no se pinta nada encima)
+    const vivo = () => host.isConnected && !!host.querySelector('#pgPer');
     const kg = (v) => v >= 1000 ? `${fmt1(v / 1000)} t` : `${Math.round(v)} kg`;
     const hm = (s) => s >= 3600 ? `${fmt1(s / 3600)} h` : `${Math.round(s / 60)} min`;
     const flecha = (a, b) => { if (!a && !b) return ''; const r = b ? (a - b) / b : 1; return Math.abs(r) < 0.05 ? '<i class="pg-eq">=</i>' : r > 0 ? '<i class="pg-up">▲</i>' : '<i class="pg-dn">▼</i>'; };

@@ -1,10 +1,10 @@
 // Service Worker - Traindía
-// La versión visible de la app es v2.65.5 (ver pie en la app).
+// La versión visible de la app es v2.65.6 (ver pie en la app).
 // CACHE_NAME es solo la clave de caché: súbele el número de build en cada deploy
 // (build-6, build-7, …) para que los cambios lleguen a las apps ya instaladas.
 // Los fetch usan {cache:'reload'} para saltarse la caché HTTP del navegador/Pages
 // y traer SIEMPRE la última versión con red (offline tira de CACHE_NAME).
-const CACHE_NAME = 'traindia-build-268';
+const CACHE_NAME = 'traindia-build-269';
 // Buzón temporal para archivos que llegan por "Compartir" desde otra app
 // (WhatsApp, Archivos…). No se borra al activar: lo lee y vacía la app.
 const SHARE_CACHE = 'traindia-share-inbox';
@@ -126,7 +126,7 @@ self.addEventListener('fetch', (event) => {
           caches.open(CACHE_NAME).then((cache) => cache.put(req, clone).catch(() => {}));
         }
         return response;
-      }).catch(() => caches.match(req).then((cached) => cached || (req.mode === 'navigate' ? caches.match('./index.html') : undefined)))
+      }).catch(() => caches.match(req, { ignoreSearch: true }).then((cached) => cached || (req.mode === 'navigate' ? caches.match('./index.html') : undefined))) // sin red: app.js?v=… también vale su copia sin versión
     );
   } else {
     // Recursos externos (fuentes): CACHE-FIRST (estáticos, más rápido).
